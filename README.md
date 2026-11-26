@@ -4,8 +4,8 @@ LSPosed legacy module: independent logical SIM slot 1/2 switches for apps select
 
 ## Release signing
 
-Set the repository Actions secret `HIDESIM_SIGNING` to the private JSON signing bundle (base64 PKCS12 keystore and password). Keep a secure offline backup. Never commit the bundle. The build verifies the SHA-256 fingerprint of the release signing certificate before publication:
+CI exports an aligned unsigned APK and apksigner.jar for private signing outside GitHub. Never commit or publish the signing private key or password. Verify every signed APK against the permanent certificate SHA-256:
 
 `c69053e42fd5872cff3dfb67b60bc6623f7bd59caff978b7802264a5e4cb7d52`
 
-After adding the secret, run **Actions → Build HideSim → Run workflow**. Future releases must retain the same key and verification fingerprint. The first permanent-signature installation may require removing older debug-signed versions.
+The first permanently signed installation may require removing older debug-signed versions.
