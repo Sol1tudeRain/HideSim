@@ -16,21 +16,21 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
-      - name: Ensure Android SDK 35
+          gradle-version: '8.13'
+      - name: Ensure Android SDK 36
         run: |
-          if [ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" ] || [ ! -d "$ANDROID_HOME/build-tools/35.0.0" ]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-35' 'build-tools;35.0.0'
+          if [ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ] || [ ! -d "$ANDROID_HOME/build-tools/36.0.0" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;36.0.0'
           fi
       - run: gradle --no-daemon assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk HideSim-v1.0.0.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk HideSim-v1.1.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: HideSim-v1.0.0
-          path: HideSim-v1.0.0.apk
+          name: HideSim-v1.1.0
+          path: HideSim-v1.1.0.apk
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "HideSim 1.0.0" --notes "Initial debug-signed build. Enable TikTok scope and restart the app after changing switches." --prerelease
-          gh release upload v1.0.0 HideSim-v1.0.0.apk --clobber
+          gh release view v1.1.0 >/dev/null 2>&1 || gh release create v1.1.0 --title "HideSim 1.1.0" --notes "Target SDK 36, Android 16/17 compatibility; debug-signed build. Enable TikTok scope and restart the app after changing switches." --prerelease
+          gh release upload v1.1.0 HideSim-v1.1.0.apk --clobber

@@ -2,6 +2,9 @@ package dev.local.hidesim;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Build;
+import android.view.WindowInsets;
+import android.graphics.Insets;
 import android.graphics.Color;
 import android.widget.*;
 import android.view.ViewGroup;
@@ -13,6 +16,14 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         LinearLayout page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL); page.setPadding(dp(24),dp(32),dp(24),dp(24));
         setContentView(page);
+        if (Build.VERSION.SDK_INT >= 30) {
+            page.setOnApplyWindowInsetsListener((v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                v.setPadding(dp(24)+bars.left,dp(32)+bars.top,dp(24)+bars.right,dp(24)+bars.bottom);
+                return insets;
+            });
+            page.requestApplyInsets();
+        }
         TextView title = new TextView(this); title.setText("HideSim"); title.setTextSize(30); title.setTextColor(Color.BLACK); page.addView(title);
         TextView desc = new TextView(this); desc.setText("仅向 TikTok 隐藏所选 SIM 卡。\n不会关闭真实 SIM 卡或移动数据。"); desc.setTextSize(16); desc.setPadding(0,dp(12),0,dp(24)); page.addView(desc);
         try { prefs = getSharedPreferences("sim_slots", MODE_WORLD_READABLE); }
