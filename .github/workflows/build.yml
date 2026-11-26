@@ -32,5 +32,5 @@ jobs:
           cp "$ANDROID_HOME/build-tools/36.0.0/lib/apksigner.jar" transfer/apksigner.jar
       - uses: actions/upload-artifact@v4
         with:
-          name: HideSim-v1.2.1-unsigned-for-private-signing
+          name: HideSim-v1.3.0-unsigned-for-private-signing
           path: transfer/

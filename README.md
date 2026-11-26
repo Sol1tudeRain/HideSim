@@ -1,6 +1,6 @@
 # HideSim
 
-LSPosed legacy module: independent logical SIM slot 1/2 switches for apps selected in LSPosed scope. There is no internal package allowlist. TikTok remains the recommended scope. Covers common TelephonyManager, SubscriptionManager and Java telephony property calls. Restart selected apps after changing switches. Does not modify device radio or subscriptions. Native/direct Binder queries are not covered. Avoid selecting core system processes because they may affect other apps. Requires LSPosed shared preferences support. Starting from v1.2.1, published builds must use the permanent HideSim signing certificate. The private key is not stored in the public repository.
+LSPosed modern libxposed API 102 module: independent logical SIM slot 1/2 switches for apps selected in LSPosed scope. There is no internal package allowlist. TikTok remains the recommended scope. Covers common TelephonyManager, SubscriptionManager and Java telephony property calls. Restart selected apps after changing switches. Does not modify device radio or subscriptions. Native/direct Binder queries are not covered. Avoid selecting core system processes because they may affect other apps. Requires a framework supporting API 102 and Remote Preferences. Old slot preferences are migrated when the app connects to LSPosed. Covers Java telephony sysprop accessors, not native/direct Binder reads. Starting from v1.2.1, published builds must use the permanent HideSim signing certificate. The private key is not stored in the public repository.
 
 ## Release signing
 
