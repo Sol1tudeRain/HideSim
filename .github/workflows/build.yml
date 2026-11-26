@@ -20,7 +20,10 @@ jobs:
       - name: Ensure Android SDK 37
         run: |
           if [ ! -f "$ANDROID_HOME/platforms/android-37/android.jar" ] || [ ! -d "$ANDROID_HOME/build-tools/36.0.0" ]; then
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37' 'build-tools;36.0.0'
+            SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+            "$SDKMANAGER" --list --channel=3 > /tmp/sdk-packages.txt
+            grep -E 'platforms;android-(37|Cinnamon)' /tmp/sdk-packages.txt || true
+            "$SDKMANAGER" --channel=3 'platforms;android-37' 'build-tools;36.0.0' || "$SDKMANAGER" --channel=3 'platforms;android-37.0' 'build-tools;36.0.0'
           fi
       - run: gradle --no-daemon assembleRelease
       - name: Validate and align unsigned APK
