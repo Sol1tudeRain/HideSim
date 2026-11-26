@@ -1,0 +1,32 @@
+name: Build HideSim
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - run: gradle --no-daemon assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk HideSim-v1.0.0.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HideSim-v1.0.0
+          path: HideSim-v1.0.0.apk
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0.0 >/dev/null 2>&1 || gh release create v1.0.0 --title "HideSim 1.0.0" --notes "Initial debug-signed build. Enable TikTok scope and restart the app after changing switches." --prerelease
+          gh release upload v1.0.0 HideSim-v1.0.0.apk --clobber

@@ -1,0 +1,28 @@
+package dev.local.hidesim;
+import android.app.Activity;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.graphics.Color;
+import android.widget.*;
+import android.view.ViewGroup;
+
+public final class MainActivity extends Activity {
+    private SharedPreferences prefs;
+    private int dp(float x) { return Math.round(x * getResources().getDisplayMetrics().density); }
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        LinearLayout page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL); page.setPadding(dp(24),dp(32),dp(24),dp(24));
+        setContentView(page);
+        TextView title = new TextView(this); title.setText("HideSim"); title.setTextSize(30); title.setTextColor(Color.BLACK); page.addView(title);
+        TextView desc = new TextView(this); desc.setText("仅向 TikTok 隐藏所选 SIM 卡。\n不会关闭真实 SIM 卡或移动数据。"); desc.setTextSize(16); desc.setPadding(0,dp(12),0,dp(24)); page.addView(desc);
+        try { prefs = getSharedPreferences("sim_slots", MODE_WORLD_READABLE); }
+        catch (SecurityException e) { TextView warning = new TextView(this); warning.setText("无法访问 LSPosed 共享配置。请启用模块并重启手机后重新打开。"); page.addView(warning); return; }
+        for (int i=0;i<2;i++) {
+            final String key="hide"+i;
+            Switch sw=new Switch(this); sw.setText("隐藏 SIM 卡槽 "+(i+1)); sw.setTextSize(18); sw.setPadding(0,dp(18),0,dp(18));
+            sw.setChecked(prefs.getBoolean(key,false)); page.addView(sw,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT));
+            sw.setOnCheckedChangeListener((button,checked)->{if(!prefs.edit().putBoolean(key,checked).commit()) { Toast.makeText(this,"保存失败",Toast.LENGTH_SHORT).show(); } else {Toast.makeText(this,"请强制停止并重新打开 TikTok",Toast.LENGTH_SHORT).show();}});
+        }
+        TextView note=new TextView(this); note.setText("在 LSPosed 启用 HideSim，勾选已安装的 TikTok，然后强制停止并重新打开 TikTok。"); note.setTextSize(14); note.setPadding(0,dp(24),0,0); page.addView(note);
+    }
+}
