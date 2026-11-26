@@ -8,8 +8,8 @@ import de.robv.android.xposed.*;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 public final class Hooks implements IXposedHookLoadPackage {
-    private static final Set<String> TARGETS = new HashSet<>(Arrays.asList("com.zhiliaoapp.musically","com.ss.android.ugc.trill","com.zhiliaoapp.musically.go"));
     private boolean h0,h1;
+    private boolean initialized;
     private final ThreadLocal<Boolean> internal = new ThreadLocal<>();
     private final Map<Integer,Integer> slots = new java.util.concurrent.ConcurrentHashMap<>();
     private boolean hidden(int s) { return s==0 ? h0 : s==1 && h1; }
@@ -45,8 +45,10 @@ public final class Hooks implements IXposedHookLoadPackage {
         for(Object o:list){if(o instanceof SubscriptionInfo){SubscriptionInfo info=(SubscriptionInfo)o;remember(info);if(hidden(info.getSimSlotIndex()))continue;}out.add(o);}return out;
     }
     private boolean subHidden(int id){return hidden(slotOf(id)) || (h0&&h1&&id>=0);}
-    @Override public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
-        if(!TARGETS.contains(lp.packageName))return;
+    @Override public synchronized void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
+        // LSPosed alone selects the target processes. Avoid duplicate hooks in a shared process.
+        if(initialized)return;
+        initialized=true;
         XSharedPreferences p=new XSharedPreferences("dev.local.hidesim","sim_slots"); p.reload();
         h0=p.getBoolean("hide0",false); h1=p.getBoolean("hide1",false); if(!h0&&!h1)return;
         Class<?> tm=TelephonyManager.class, sm=SubscriptionManager.class;

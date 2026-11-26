@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application android:label="HideSim" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
         <meta-data android:name="xposedmodule" android:value="true"/>
-        <meta-data android:name="xposeddescription" android:value="Hide selected SIM slots from TikTok only"/>
+        <meta-data android:name="xposeddescription" android:value="Hide selected SIM slots from apps selected in LSPosed"/>
         <meta-data android:name="xposedminversion" android:value="93"/>
         <meta-data android:name="xposedsharedprefs" android:value="true"/>
         <meta-data android:name="xposedscope" android:resource="@array/scope"/>
